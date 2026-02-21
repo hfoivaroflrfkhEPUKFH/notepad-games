@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clicker Game</title>
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial;
+        text-align: center;
+        margin-top: 40px;
+    }
+    #clickBox {
+        width: 150px;
+        height: 150px;
+        background: cyan;
+        margin: 20px auto;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: transform 0.1s, background 0.2s;
+    }
+    #clickBox:active {
+        transform: scale(0.9);
+        background: #ffffff;
+    }
+    .upgrade {
+        background: #333;
+        padding: 10px;
+        margin: 10px auto;
+        width: 260px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .upgrade:hover {
+        background: #444;
+    }
+</style>
+</head>
+<body>
+
+<h1>Click the Square!</h1>
+<h2>Coins: <span id="coins">0</span></h2>
+<h3>Coins per click: <span id="cpc">1</span></h3>
+<h3>Auto‑clickers: <span id="autoCount">0</span></h3>
+
+<!-- THIS is the clickable square -->
+<div id="clickBox"></div>
+
+<h2>Upgrades</h2>
+
+<div class="upgrade" id="upgrade1">
+    +1 Coin Per Click — Cost: <span id="cost1">20</span>
+</div>
+
+<div class="upgrade" id="upgrade2">
+    +5 Coins Per Click — Cost: <span id="cost2">100</span>
+</div>
+
+<div class="upgrade" id="autoClicker">
+    Buy Auto‑Clicker (1 coin/sec) — Cost: <span id="autoCost">150</span>
+</div>
+
+<script>
+let coins = 0;
+let coinsPerClick = 1;
+
+// Upgrade costs
+let cost1 = 20;
+let cost2 = 100;
+
+// Auto-clicker
+let autoClickers = 0;
+let autoCost = 150;
+
+// Update UI
+function updateUI() {
+    document.getElementById("coins").textContent = coins;
+    document.getElementById("cpc").textContent = coinsPerClick;
+    document.getElementById("cost1").textContent = cost1;
+    document.getElementById("cost2").textContent = cost2;
+    document.getElementById("autoCost").textContent = autoCost;
+    document.getElementById("autoCount").textContent = autoClickers;
+}
+
+// Clicking the square
+document.getElementById("clickBox").onclick = function() {
+    coins += coinsPerClick;
+    updateUI();
+
+    // Animation pop
+    let box = document.getElementById("clickBox");
+    box.style.transform = "scale(0.9)";
+    setTimeout(() => box.style.transform = "scale(1)", 100);
+};
+
+// Upgrade 1
+document.getElementById("upgrade1").onclick = function() {
+    if (coins >= cost1) {
+        coins -= cost1;
+        coinsPerClick += 1;
+        cost1 = Math.floor(cost1 * 1.5);
+        updateUI();
+    }
+};
+
+// Upgrade 2
+document.getElementById("upgrade2").onclick = function() {
+    if (coins >= cost2) {
+        coins -= cost2;
+        coinsPerClick += 5;
+        cost2 = Math.floor(cost2 * 1.7);
+        updateUI();
+    }
+};
+
+// Auto-clicker purchase
+document.getElementById("autoClicker").onclick = function() {
+    if (coins >= autoCost) {
+        coins -= autoCost;
+        autoClickers++;
+        autoCost = Math.floor(autoCost * 1.6);
+        updateUI();
+    }
+};
+
+// Auto-clicker income (1 per second each)
+setInterval(() => {
+    if (autoClickers > 0) {
+        coins += autoClickers;
+        updateUI();
+    }
+}, 1000);
+
+updateUI();
+</script>
+
+</body>
+</html>
+
+<div class="upgrade" id="autoClicker2">
+    Buy Super Auto‑Clicker (5 coins/sec) — Cost: <span id="autoCost2">240</span>
+</div>
+
+<div class="upgrade" id="autoClicker5">
+    Buy Mega Auto‑Clicker (5 coins/sec) — Cost: <span id="autoCost5">240</span>
+</div>

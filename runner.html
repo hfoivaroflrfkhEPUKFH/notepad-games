@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    background: #222;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  #menu {
+    margin-top: 40px;
+    display: block; /* make sure menu is visible */
+  }
+
+  #game {
+    width: 800px;
+    height: 400px;
+    background: #333;
+    border: 3px solid white;
+    margin: 20px auto;
+    position: relative;
+    display: none; /* hidden until difficulty chosen */
+  }
+
+  .bomb {
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    box-shadow: 0 0 10px red;
+  }
+
+  button {
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+  }
+
+  .easy { background: green; }
+  .medium { background: orange; }
+  .hard { background: red; }
+</style>
+</head>
+<body>
+
+<h1>💣 CLICK THE BOMB!</h1>
+
+<div id="menu">
+  <h2>Select Difficulty</h2>
+  <button class="easy" onclick="startGame(1500)">Easy</button>
+  <button class="medium" onclick="startGame(1000)">Medium</button>
+  <button class="hard" onclick="startGame(600)">Hard</button>
+</div>
+
+<div id="score">Score: 0</div>
+<div id="game"></div>
+
+<script>
+const game = document.getElementById("game");
+const scoreText = document.getElementById("score");
+const menu = document.getElementById("menu");
+
+let score = 0;
+let explodeTime = 1200;
+let spawnInterval = null;
+
+function startGame(time) {
+  explodeTime = time;
+
+  // Hide menu, show game
+  menu.style.display = "none";
+  game.style.display = "block";
+
+  // Reset score
+  score = 0;
+  scoreText.textContent = "Score: 0";
+
+  // Start spawning bombs
+  spawnInterval = setInterval(spawnBomb, 900);
+}
+
+function spawnBomb() {
+  const bomb = document.createElement("div");
+  bomb.classList.add("bomb");
+
+  bomb.style.left = Math.random() * 750 + "px";
+  bomb.style.top = Math.random() * 350 + "px";
+
+  game.appendChild(bomb);
+
+  bomb.addEventListener("click", () => {
+    score++;
+    scoreText.textContent = "Score: " + score;
+    bomb.remove();
+  });
+
+  setTimeout(() => {
+    if (game.contains(bomb)) {
+      clearInterval(spawnInterval);
+      alert("BOOM! Game Over. Final Score: " + score);
+      location.reload();
+    }
+  }, explodeTime);
+}
+</script>
+
+</body>
+</html>
+
+.bomb {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  cursor: pointer;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+const bomb = document.createElement("div");
+bomb.classList.add("bomb");
+bomb.textContent = "💣";
